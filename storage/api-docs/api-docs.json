@@ -12,6 +12,664 @@
         }
     ],
     "paths": {
+        "/api/authors": {
+            "get": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Получить список авторов",
+                "operationId": "getAuthors",
+                "responses": {
+                    "200": {
+                        "description": "Список авторов успешно получен"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Добавить автора",
+                "operationId": "createAuthor",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "full_name": {
+                                        "type": "string"
+                                    },
+                                    "birth_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "nullable": true
+                                    },
+                                    "country": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "book_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "full_name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Автор создан"
+                    },
+                    "422": {
+                        "description": "Ошибка проверки данных"
+                    }
+                }
+            }
+        },
+        "/api/authors/{id}": {
+            "get": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Получить автора по ID",
+                "operationId": "getAuthor",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Автор найден"
+                    },
+                    "404": {
+                        "description": "Автор не найден"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Изменить автора",
+                "operationId": "updateAuthor",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "full_name": {
+                                        "type": "string"
+                                    },
+                                    "birth_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "nullable": true
+                                    },
+                                    "country": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "book_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Автор обновлён"
+                    },
+                    "404": {
+                        "description": "Автор не найден"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Authors"
+                ],
+                "summary": "Удалить автора",
+                "operationId": "deleteAuthor",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Автор удалён"
+                    },
+                    "404": {
+                        "description": "Автор не найден"
+                    }
+                }
+            }
+        },
+        "/api/book-copies": {
+            "get": {
+                "tags": [
+                    "Book Copies"
+                ],
+                "summary": "Получить список экземпляров книг",
+                "operationId": "getBookCopies",
+                "responses": {
+                    "200": {
+                        "description": "Список экземпляров получен"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Book Copies"
+                ],
+                "summary": "Добавить экземпляр книги",
+                "operationId": "createBookCopy",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "book_id": {
+                                        "type": "integer"
+                                    },
+                                    "inventory_number": {
+                                        "type": "string"
+                                    },
+                                    "condition": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "status": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "book_id",
+                                    "inventory_number"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Экземпляр создан"
+                    },
+                    "422": {
+                        "description": "Ошибка проверки данных"
+                    }
+                }
+            }
+        },
+        "/api/book-copies/{id}": {
+            "get": {
+                "tags": [
+                    "Book Copies"
+                ],
+                "summary": "Получить экземпляр по ID",
+                "operationId": "getBookCopy",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Экземпляр найден"
+                    },
+                    "404": {
+                        "description": "Экземпляр не найден"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Book Copies"
+                ],
+                "summary": "Изменить экземпляр книги",
+                "operationId": "updateBookCopy",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "book_id": {
+                                        "type": "integer"
+                                    },
+                                    "inventory_number": {
+                                        "type": "string"
+                                    },
+                                    "condition": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "status": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Экземпляр обновлён"
+                    },
+                    "404": {
+                        "description": "Экземпляр не найден"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Book Copies"
+                ],
+                "summary": "Удалить экземпляр книги",
+                "operationId": "deleteBookCopy",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Экземпляр удалён"
+                    },
+                    "404": {
+                        "description": "Экземпляр не найден"
+                    }
+                }
+            }
+        },
+        "/api/genres": {
+            "get": {
+                "tags": [
+                    "Genres"
+                ],
+                "summary": "Получить список жанров",
+                "operationId": "getGenres",
+                "responses": {
+                    "200": {
+                        "description": "Список жанров получен"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Genres"
+                ],
+                "summary": "Добавить жанр",
+                "operationId": "createGenre",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "book_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Жанр создан"
+                    },
+                    "422": {
+                        "description": "Ошибка проверки данных"
+                    }
+                }
+            }
+        },
+        "/api/genres/{id}": {
+            "get": {
+                "tags": [
+                    "Genres"
+                ],
+                "summary": "Получить жанр по ID",
+                "operationId": "getGenre",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Жанр найден"
+                    },
+                    "404": {
+                        "description": "Жанр не найден"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Genres"
+                ],
+                "summary": "Изменить жанр",
+                "operationId": "updateGenre",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "book_ids": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Жанр обновлён"
+                    },
+                    "404": {
+                        "description": "Жанр не найден"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Genres"
+                ],
+                "summary": "Удалить жанр",
+                "operationId": "deleteGenre",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Жанр удалён"
+                    },
+                    "404": {
+                        "description": "Жанр не найден"
+                    }
+                }
+            }
+        },
+        "/api/loans": {
+            "get": {
+                "tags": [
+                    "Loans"
+                ],
+                "summary": "Получить список выдач",
+                "operationId": "getLoans",
+                "responses": {
+                    "200": {
+                        "description": "Список выдач получен"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Loans"
+                ],
+                "summary": "Оформить выдачу книги",
+                "operationId": "createLoan",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reader_id": {
+                                        "type": "integer"
+                                    },
+                                    "book_copy_id": {
+                                        "type": "integer"
+                                    },
+                                    "issue_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "due_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "returned_at": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "reader_id",
+                                    "book_copy_id",
+                                    "issue_date",
+                                    "due_date"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Выдача оформлена"
+                    },
+                    "422": {
+                        "description": "Ошибка проверки данных"
+                    }
+                }
+            }
+        },
+        "/api/loans/{id}": {
+            "get": {
+                "tags": [
+                    "Loans"
+                ],
+                "summary": "Получить выдачу по ID",
+                "operationId": "getLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Выдача найдена"
+                    },
+                    "404": {
+                        "description": "Выдача не найдена"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Loans"
+                ],
+                "summary": "Изменить данные выдачи",
+                "operationId": "updateLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "reader_id": {
+                                        "type": "integer"
+                                    },
+                                    "book_copy_id": {
+                                        "type": "integer"
+                                    },
+                                    "issue_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "due_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    },
+                                    "returned_at": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Данные выдачи обновлены"
+                    },
+                    "404": {
+                        "description": "Выдача не найдена"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Loans"
+                ],
+                "summary": "Удалить запись о выдаче",
+                "operationId": "deleteLoan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Запись о выдаче удалена"
+                    },
+                    "404": {
+                        "description": "Выдача не найдена"
+                    }
+                }
+            }
+        },
         "/api/books": {
             "get": {
                 "tags": [
@@ -207,9 +865,195 @@
                     }
                 }
             }
+        },
+        "/api/readers": {
+            "get": {
+                "tags": [
+                    "Readers"
+                ],
+                "summary": "Получить список читателей",
+                "operationId": "getReaders",
+                "responses": {
+                    "200": {
+                        "description": "Список читателей получен"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Readers"
+                ],
+                "summary": "Добавить читателя",
+                "operationId": "createReader",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "full_name": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "nullable": true
+                                    },
+                                    "registered_at": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "nullable": true
+                                    }
+                                },
+                                "required": [
+                                    "full_name"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Читатель создан"
+                    },
+                    "422": {
+                        "description": "Ошибка проверки данных"
+                    }
+                }
+            }
+        },
+        "/api/readers/{id}": {
+            "get": {
+                "tags": [
+                    "Readers"
+                ],
+                "summary": "Получить читателя по ID",
+                "operationId": "getReader",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Читатель найден"
+                    },
+                    "404": {
+                        "description": "Читатель не найден"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Readers"
+                ],
+                "summary": "Изменить данные читателя",
+                "operationId": "updateReader",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "full_name": {
+                                        "type": "string"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "nullable": true
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "nullable": true
+                                    },
+                                    "registered_at": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "nullable": true
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Данные читателя обновлены"
+                    },
+                    "404": {
+                        "description": "Читатель не найден"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Readers"
+                ],
+                "summary": "Удалить читателя",
+                "operationId": "deleteReader",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Читатель удалён"
+                    },
+                    "404": {
+                        "description": "Читатель не найден"
+                    }
+                }
+            }
         }
     },
     "tags": [
+        {
+            "name": "Authors",
+            "description": "Управление авторами книг"
+        },
+        {
+            "name": "Book Copies",
+            "description": "Управление экземплярами книг"
+        },
+        {
+            "name": "Genres",
+            "description": "Управление жанрами книг"
+        },
+        {
+            "name": "Loans",
+            "description": "Управление выдачей книг читателям"
+        },
+        {
+            "name": "Readers",
+            "description": "Управление читателями библиотеки"
+        },
         {
             "name": "Books",
             "description": "Books"

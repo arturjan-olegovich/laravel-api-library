@@ -8,13 +8,11 @@ use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    // Получение списка книг
     public function index()
     {
         return response()->json(Book::with(['authors', 'genres', 'copies'])->get());
     }
 
-    // Создание книги
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -41,7 +39,6 @@ class BookController extends Controller
         return response()->json($book->load(['authors', 'genres']), 201);
     }
 
-    // Получение одной книги
     public function show(string $id)
     {
         $book = Book::with(['authors', 'genres', 'copies'])->findOrFail($id);
@@ -49,7 +46,6 @@ class BookController extends Controller
         return response()->json($book);
     }
 
-    // Обновление книги
     public function update(Request $request, string $id)
     {
         $book = Book::findOrFail($id);
@@ -80,7 +76,6 @@ class BookController extends Controller
         return response()->json($book->load(['authors', 'genres']), 200);
     }
 
-    // Удаление книги
     public function destroy(string $id)
     {
         $book = Book::findOrFail($id);
