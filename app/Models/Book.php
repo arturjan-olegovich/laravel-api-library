@@ -6,15 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Book extends Model
 {
-    public function authors() {
-        return $this->belongsToMany(Author::class);
+    protected $fillable = [
+        'title',
+        'isbn',
+        'year',
+        'publisher',
+    ];
+
+    public function authors(): BelongsToMany {
+        return $this->belongsToMany(Author::class)->withTimestamps();
     }
 
-    public function genres() {
-        return $this->belongsToMany(Genre::class);
+    public function genres(): BelongsToMany {
+        return $this->belongsToMany(Genre::class)->withTimestamps();
     }
 
-    public function copies() {
+    public function copies(): HasMany {
         return $this->hasMany(BookCopy::class);
     }
 }
