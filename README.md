@@ -1,58 +1,156 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Library REST API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API для управления библиотекой, разработанный на Laravel.
 
-## About Laravel
+Проект создан в рамках самостоятельного изучения backend-разработки, принципов REST API, работы с реляционными базами данных и Eloquent ORM.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Стек технологий
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3+
+- Laravel 13
+- Eloquent ORM
+- Composer
+- Swagger / OpenAPI
+- Git
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Функциональность
 
-## Learning Laravel
+- Управление книгами.
+- Управление авторами и жанрами.
+- Регистрация и управление читателями.
+- Учёт физических экземпляров книг.
+- Учёт выдачи и возврата книг.
+- CRUD-операции для всех основных сущностей.
+- Валидация входящих данных.
+- Работа со связями между моделями.
+- Получение данных в формате JSON.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Структура базы данных
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Сущность | Описание |
+|---|---|
+| Book | Книги |
+| Author | Авторы |
+| Genre | Жанры |
+| Reader | Читатели |
+| BookCopy | Физические экземпляры книг |
+| Loan | Выдачи книг |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Связи между сущностями
 
-## Agentic Development
+- Book — Author: многие ко многим (Many-to-Many).
+- Book — Genre: многие ко многим (Many-to-Many).
+- Book — BookCopy: один ко многим (One-to-Many).
+- BookCopy — Loan: один ко многим (One-to-Many).
+- Reader — Loan: один ко многим (One-to-Many).
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## API Endpoints
+
+| Ресурс | Маршрут |
+|---|---|
+| Книги | `/api/books` |
+| Авторы | `/api/authors` |
+| Жанры | `/api/genres` |
+| Читатели | `/api/readers` |
+| Экземпляры книг | `/api/book-copies` |
+| Выдачи книг | `/api/loans` |
+
+Для каждого ресурса доступны стандартные CRUD-операции.
+
+### Пример на ресурсе Books
+
+| Метод | Маршрут | Описание |
+|---|---|---|
+| GET | `/api/books` | Получение списка книг |
+| GET | `/api/books/{id}` | Получение книги по ID |
+| POST | `/api/books` | Создание книги |
+| PUT/PATCH | `/api/books/{id}` | Обновление книги |
+| DELETE | `/api/books/{id}` | Удаление книги |
+
+## Установка и запуск
+
+### 1. Клонирование репозитория
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/arturjan-olegovich/laravel-api-library.git
+cd laravel-api-library
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Установка зависимостей
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Настройка окружения
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Настройте подключение к базе данных в файле `.env`.
 
-## Security Vulnerabilities
+### 4. Выполнение миграций
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan migrate
+```
 
-## License
+### 5. Запуск приложения
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan serve
+```
+
+После запуска API будет доступен по адресу:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+## Пример API-запроса
+
+Получение списка книг:
+
+```bash
+curl -X GET http://127.0.0.1:8000/api/books \
+  -H "Accept: application/json"
+```
+
+Для просмотра всех зарегистрированных маршрутов:
+
+```bash
+php artisan route:list --path=api
+```
+
+## Структура проекта
+
+```text
+app/
+├── Http/
+│   └── Controllers/
+└── Models/
+
+database/
+├── migrations/
+├── factories/
+└── seeders/
+
+routes/
+└── api.php
+
+config/
+tests/
+```
+
+- `Controllers` — обработка HTTP-запросов и реализация CRUD-операций.
+- `Models` — модели данных и описание связей между сущностями.
+- `Migrations` — создание и изменение структуры базы данных.
+- `Routes` — регистрация маршрутов API.
+- `Seeders` — заполнение базы данных начальными данными.
+
+
+
+
+
