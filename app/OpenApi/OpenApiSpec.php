@@ -13,6 +13,10 @@ use OpenApi\Attributes as OA;
     url: 'http://127.0.0.1:8000',
     description: 'Локальный сервер'
 )]
+#[OA\Tag(
+    name: 'Books',
+    description: 'Управление книгами'
+)]
 class OpenApiSpec
 {
     #[OA\Get(

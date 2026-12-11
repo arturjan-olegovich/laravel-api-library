@@ -1051,12 +1051,12 @@
             "description": "Управление выдачей книг читателям"
         },
         {
-            "name": "Readers",
-            "description": "Управление читателями библиотеки"
+            "name": "Books",
+            "description": "Управление книгами"
         },
         {
-            "name": "Books",
-            "description": "Books"
+            "name": "Readers",
+            "description": "Управление читателями библиотеки"
         }
     ]
 }
